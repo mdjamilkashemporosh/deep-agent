@@ -1,0 +1,7 @@
+{
+  "name": "deep-agent",
+  "private": true,
+  "scripts": {
+    "eval": "npm --prefix backend run eval --"
+  }
+}

@@ -42,7 +42,9 @@ export function analysesRouter({ service, hub }: Deps): Router {
   router.post("/:id/resume", createLimiter, async (req, res) => {
     const { id } = idParamSchema.parse(req.params);
     const job = await service.resume(id);
-    res.status(202).json({ id: job.id, status: job.status, links: links(job.id) });
+    res
+      .status(202)
+      .json({ id: job.id, status: job.status, links: links(job.id) });
   });
 
   router.get("/:id/events", async (req, res) => {
@@ -54,9 +56,13 @@ export function analysesRouter({ service, hub }: Deps): Router {
 
     // Already finished (or restarted since): answer from the stored record.
     if (job.status === "completed") return sse.send({ type: "completed", report: job.report ?? "" });
-    if (job.status === "failed") return sse.send({ type: "failed", error: job.error ?? "Unknown error" });
+    if (job.status === "failed")
+      return sse.send({ type: "failed", error: job.error ?? "Unknown error" });
     if (job.status === "interrupted") {
-      return sse.send({ type: "failed", error: "Interrupted. POST /resume to continue." });
+      return sse.send({
+        type: "failed",
+        error: "Interrupted. POST /resume to continue.",
+      });
     }
 
     const unsubscribe = hub.subscribe(id, (event) => sse.send(event));

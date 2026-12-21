@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import {
   useCallback,
   useEffect,
@@ -380,7 +381,10 @@ export function AnalysisConsole() {
               DeepAgent
             </span>
           </div>
-          <HealthPill health={health} />
+          <div className="flex items-center gap-4">
+            <Link className="text-sm font-semibold text-accent hover:underline" href="/evals" prefetch={false}>Evals</Link>
+            <div className="hidden sm:block"><HealthPill health={health} /></div>
+          </div>
         </div>
       </header>
 

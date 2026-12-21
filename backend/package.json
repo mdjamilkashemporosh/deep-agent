@@ -8,6 +8,7 @@
     "node": ">=20"
   },
   "scripts": {
+    "eval": "tsx src/evals/run.ts",
     "start": "tsx src/server.ts",
     "dev": "tsx watch src/server.ts",
     "cli": "tsx src/cli.ts",

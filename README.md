@@ -20,6 +20,7 @@ returned for comparison. Includes a resumable Express + SSE API, a CLI, and a Ne
 - [Configuration](#configuration)
 - [API overview](#api-overview)
 - [CLI usage](#cli-usage)
+- [Report evaluations](#report-evaluations)
 - [How it works](#how-it-works)
 - [Design notes](#design-notes)
 - [Validation and CI](#validation-and-ci)
@@ -284,6 +285,7 @@ Both apps ship `.env.example` templates.
 | Method | Path                       | Purpose                            |
 | ------ | -------------------------- | ---------------------------------- |
 | `GET`  | `/health`                  | Liveness + Redis check (no auth)   |
+| `GET`  | `/api/evals/latest`        | Latest evaluation or JSON `null`   |
 | `POST` | `/api/analyses`            | Start an analysis (`202` + job id) |
 | `GET`  | `/api/analyses/:id`        | Job status and final report        |
 | `GET`  | `/api/analyses/:id/events` | Live progress via SSE              |
@@ -319,6 +321,29 @@ npm run cli -- --competitors "Notion, Coda, Slite" --thread competitors-123 --re
 ```
 
 The report is printed and saved to `reports/<thread>.md` (gitignored).
+
+## Report evaluations
+
+Install backend dependencies, then run either command from the repository root or `backend/`.
+
+| Command | What it evaluates |
+| --- | --- |
+| `npm run eval` | Six fixed sample reports. Runs offline and tests the scoring workflow. |
+| `npm run eval -- --live` | Six fresh agent reports, generated sequentially. Requires Redis and backend credentials and incurs model and search charges. |
+
+The [suite](backend/src/evals/suite.ts) gives equal weight to 48 checks across six cases.
+It checks competitor names, focus keywords, summary and recommendation wording, Markdown tables
+and word limits. A perfect score says nothing about factual accuracy or citation quality.
+
+### Where reports are stored
+
+Both modes write **`backend/reports/evals/latest.json`**. Each completed run replaces the previous
+report, even when checks fail. Copy the file before running again if you want to keep a result.
+Git ignores the directory. The file survives restarts as long as the filesystem persists.
+
+With both servers running, open [Evals](http://localhost:3001/evals) and refresh after a run.
+Anyone with console access can read the full reports. If the CLI and backend run in separate
+containers, mount the same reports directory in both. See the [evaluation API](docs/API.md#get-apievalslatest).
 
 ## How it works
 

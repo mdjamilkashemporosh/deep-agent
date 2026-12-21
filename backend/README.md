@@ -82,6 +82,16 @@ npm run cli -- --competitors "Notion, Coda, Slite" --thread competitors-123 --re
 
 The report is printed and saved to `reports/<thread>.md`.
 
+## Evaluations
+
+Run `npm run eval` for offline samples or `npm run eval -- --live` for paid agent runs.
+Both publish to `reports/evals/latest.json` and replace the previous result.
+Failed checks and agent errors produce a nonzero exit code. Inspect the JSON for individual
+checks and the terminal for execution errors.
+
+Run `node --import tsx --test src/evals/suite.test.ts` from this directory to test the scorer
+without replacing a report. See [Report evaluations](../README.md#report-evaluations).
+
 ## Notes
 
 - `deepseek-chat` / `deepseek-reasoner` were retired on 2026-07-24. Defaults are `deepseek-v4-pro`

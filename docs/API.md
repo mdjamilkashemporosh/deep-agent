@@ -21,6 +21,7 @@ and attach the API key server-side. See [Frontend proxy routes](#frontend-proxy-
   - [Get an analysis](#get-apianalysesid)
   - [Stream analysis events](#get-apianalysesidevents)
   - [Resume an analysis](#post-apianalysesidresume)
+  - [Latest evaluation](#get-apievalslatest)
 - [Data models](#data-models)
 - [Frontend proxy routes](#frontend-proxy-routes)
 
@@ -45,9 +46,9 @@ If `API_KEY` is unset, authentication is disabled (local development only).
 
 ## Rate limits and concurrency
 
-| Limit | Value | Response |
-| --- | --- | --- |
-| Analysis creation/resume | 10 requests per minute per IP | `429 { "error": "Too many requests" }` |
+| Limit                       | Value                                   | Response                                                          |
+| --------------------------- | --------------------------------------- | ----------------------------------------------------------------- |
+| Analysis creation/resume    | 10 requests per minute per IP           | `429 { "error": "Too many requests" }`                            |
 | Concurrent running analyses | `MAX_CONCURRENT_ANALYSES` (default `3`) | `429 { "error": "Too many analyses running, try again shortly" }` |
 
 Rate-limit responses include `RateLimit` and `RateLimit-Policy` headers (`draft-8` standard headers).
@@ -59,7 +60,12 @@ Validation errors (Zod):
 ```json
 {
   "error": "Invalid request",
-  "details": [{ "path": "competitors", "message": "Provide at least two distinct competitors" }]
+  "details": [
+    {
+      "path": "competitors",
+      "message": "Provide at least two distinct competitors"
+    }
+  ]
 }
 ```
 
@@ -96,11 +102,11 @@ Create and start a background analysis. Returns immediately; progress is deliver
 
 **Request body**
 
-| Field | Type | Required | Constraints |
-| --- | --- | --- | --- |
-| `company` | string | No | 1–100 characters after trimming |
-| `competitors` | string[] | Yes | 2–8 names, 1–100 characters each; trimmed and de-duplicated case-insensitively |
-| `focus` | string | No | Max 300 characters after trimming |
+| Field         | Type     | Required | Constraints                                                                    |
+| ------------- | -------- | -------- | ------------------------------------------------------------------------------ |
+| `company`     | string   | No       | 1–100 characters after trimming                                                |
+| `competitors` | string[] | Yes      | 2–8 names, 1–100 characters each; trimmed and de-duplicated case-insensitively |
+| `focus`       | string   | No       | Max 300 characters after trimming                                              |
 
 ```bash
 curl -s -X POST http://localhost:3000/api/analyses \
@@ -143,9 +149,9 @@ Fetch the job status and, once available, the final report.
 
 **Path parameters**
 
-| Parameter | Type | Description |
-| --- | --- | --- |
-| `id` | UUID | Analysis job ID |
+| Parameter | Type | Description     |
+| --------- | ---- | --------------- |
+| `id`      | UUID | Analysis job ID |
 
 **Response `200`**
 
@@ -265,6 +271,25 @@ required to rebuild the same sub-agent topology.
 
 ---
 
+### GET /api/evals/latest
+
+Returns `200 OK` with `Cache-Control: no-store` and JSON `null` until the first
+[evaluation](../README.md#report-evaluations) is published. After that, the response
+contains the latest run across both modes, including runs with failed checks.
+
+| Field | Meaning |
+| --- | --- |
+| `mode` | `sample` or `live` |
+| `finishedAt` | UTC timestamp in ISO 8601 format |
+| `passed`, `total` | Counts of passed and attempted checks across all cases |
+| `results[]` | One entry per case with `competitors`, `focus`, `durationMs`, `report`, `failed` and `checks` |
+| `results[].checks[]` | Check `label` and boolean `passed` |
+
+`failed` indicates an execution error. In that case the report is empty and every check
+for that case counts as failed. A completed report can fail individual checks.
+
+Use the backend URL for this endpoint. The Next.js `/evals` page reads it server-side.
+
 ## Data models
 
 ### `AnalysisRequest`
@@ -301,15 +326,15 @@ Internal contract returned by each isolated researcher (validated with Zod, enfo
 ```ts
 interface CompetitorProfile {
   competitor: string;
-  positioning: string;      // max 2 sentences
-  targetCustomers: string;  // max 1 sentence
-  keyFeatures: string[];    // max 6
-  pricing: string;          // "not public" if unknown
-  strengths: string[];      // max 4
-  weaknesses: string[];     // max 4
-  recentMoves: string;      // launches, funding, strategy shifts (last 12 months)
+  positioning: string; // max 2 sentences
+  targetCustomers: string; // max 1 sentence
+  keyFeatures: string[]; // max 6
+  pricing: string; // "not public" if unknown
+  strengths: string[]; // max 4
+  weaknesses: string[]; // max 4
+  recentMoves: string; // launches, funding, strategy shifts (last 12 months)
   confidence: "low" | "medium" | "high";
-  sources: string[];        // max 5 URLs actually used
+  sources: string[]; // max 5 URLs actually used
 }
 ```
 
@@ -329,5 +354,7 @@ The proxy reads `BACKEND_URL` (default `http://localhost:3000`) and `BACKEND_API
 `API_KEY`). If the backend is unreachable, proxies return `502` with:
 
 ```json
-{ "error": "Backend API is unreachable. Is it running on http://localhost:3000?" }
+{
+  "error": "Backend API is unreachable. Is it running on http://localhost:3000?"
+}
 ```

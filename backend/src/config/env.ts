@@ -27,7 +27,9 @@ function loadEnv(): Env {
     const problems = parsed.error.issues
       .map((i) => `  - ${i.path.join(".")}: ${i.message}`)
       .join("\n");
-    throw new Error(`Invalid environment configuration:\n${problems}\nSee .env.example`);
+    throw new Error(
+      `Invalid environment configuration:\n${problems}\nSee .env.example`,
+    );
   }
   return parsed.data;
 }

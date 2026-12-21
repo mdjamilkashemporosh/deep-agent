@@ -28,10 +28,14 @@ async function parseError(response: Response): Promise<ApiError> {
       if (typeof record.error === "string") message = record.error;
       if (Array.isArray(record.details)) {
         details = record.details
-          .filter((item): item is Record<string, unknown> => Boolean(item) && typeof item === "object")
+          .filter(
+            (item): item is Record<string, unknown> =>
+              Boolean(item) && typeof item === "object",
+          )
           .map((item) => ({
             path: typeof item.path === "string" ? item.path : undefined,
-            message: typeof item.message === "string" ? item.message : "Invalid value",
+            message:
+              typeof item.message === "string" ? item.message : "Invalid value",
           }));
       }
     }
@@ -39,7 +43,8 @@ async function parseError(response: Response): Promise<ApiError> {
     // Non-JSON error bodies fall back to the status-based message.
   }
 
-  if (response.status === 401) message = "Unauthorized — check BACKEND_API_KEY in the frontend env.";
+  if (response.status === 401)
+    message = "Unauthorized — check BACKEND_API_KEY in the frontend env.";
   return new ApiError(message, response.status, details);
 }
 
@@ -49,7 +54,8 @@ export function errorMessage(error: unknown): string {
       ? `${error.message}: ${error.details.map((detail) => detail.message).join("; ")}`
       : error.message;
   }
-  if (error instanceof TypeError) return "Network error — is the app server reachable?";
+  if (error instanceof TypeError)
+    return "Network error — is the app server reachable?";
   if (error instanceof Error) return error.message;
   return "Something went wrong.";
 }
@@ -67,15 +73,22 @@ export async function startAnalysis(
 }
 
 export async function getJob(id: string): Promise<JobView> {
-  const response = await fetch(`/api/analyses/${encodeURIComponent(id)}`, { cache: "no-store" });
+  const response = await fetch(`/api/analyses/${encodeURIComponent(id)}`, {
+    cache: "no-store",
+  });
   if (!response.ok) throw await parseError(response);
   return (await response.json()) as JobView;
 }
 
-export async function resumeAnalysis(id: string): Promise<{ id: string; status: string }> {
-  const response = await fetch(`/api/analyses/${encodeURIComponent(id)}/resume`, {
-    method: "POST",
-  });
+export async function resumeAnalysis(
+  id: string,
+): Promise<{ id: string; status: string }> {
+  const response = await fetch(
+    `/api/analyses/${encodeURIComponent(id)}/resume`,
+    {
+      method: "POST",
+    },
+  );
   if (!response.ok) throw await parseError(response);
   return (await response.json()) as { id: string; status: string };
 }

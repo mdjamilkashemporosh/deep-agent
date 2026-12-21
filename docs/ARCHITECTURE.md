@@ -280,6 +280,12 @@ Redis 8 (or Redis Stack) provides both RedisJSON and RediSearch, which the LangG
 | LangGraph thread checkpoints (`thread_id = job.id`) | `@langchain/langgraph-checkpoint-redis` | `CHECKPOINT_TTL_MINUTES` (configured on client/saver TTL usage) |
 | `analysis:job:<id>` job metadata                    | `JobStore`                              | `CHECKPOINT_TTL_MINUTES` (default 1440 minutes)                 |
 
+The [evaluation store](../backend/src/evals/store.ts) writes a temporary JSON file and
+atomically renames it to `backend/reports/evals/latest.json`. Readers see the previous result
+until publication. Concurrent runs share the same file, so the last publication wins.
+Live runs use Redis for agent checkpoints. The evaluation file has no Redis TTL and requires
+persistent shared storage if the CLI and API run on different hosts.
+
 The event hub is **not** persisted; it is an in-process buffer for replaying recent events to SSE
 clients that connect while the API process is alive. Finished jobs can still answer SSE connections from
 the stored job record.

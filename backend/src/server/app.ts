@@ -1,3 +1,4 @@
+import { latestEvaluation } from "../evals/store.js";
 import cors from "cors";
 import express from "express";
 import helmet from "helmet";
@@ -32,6 +33,9 @@ export function createApp({ service, hub, store }: AppDeps) {
   });
 
   app.use("/api", requireApiKey(env.API_KEY));
+  app.get("/api/evals/latest", async (_req, res) => {
+    res.set("Cache-Control", "no-store").json(await latestEvaluation());
+  });
   app.use("/api/analyses", analysesRouter({ service, hub }));
 
   app.use(notFound);

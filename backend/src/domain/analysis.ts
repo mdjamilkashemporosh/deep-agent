@@ -17,7 +17,9 @@ export interface Job {
 }
 
 /** Job as returned by the API; `interrupted` = marked running but no worker owns it (e.g. server restart). */
-export type JobView = Omit<Job, "status"> & { status: JobStatus | "interrupted" };
+export type JobView = Omit<Job, "status"> & {
+  status: JobStatus | "interrupted";
+};
 
 export type AnalysisEvent =
   | { type: "agent_started"; agent: string }

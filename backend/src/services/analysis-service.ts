@@ -21,7 +21,13 @@ export class AnalysisService {
   async create(request: AnalysisRequest): Promise<Job> {
     this.assertCapacity();
     const now = new Date().toISOString();
-    const job: Job = { id: randomUUID(), status: "running", request, createdAt: now, updatedAt: now };
+    const job: Job = {
+      id: randomUUID(),
+      status: "running",
+      request,
+      createdAt: now,
+      updatedAt: now,
+    };
     await this.deps.store.save(job);
     this.launch(job, false);
     return job;
@@ -30,10 +36,15 @@ export class AnalysisService {
   async resume(id: string): Promise<Job> {
     const job = await this.deps.store.get(id);
     if (!job) throw new HttpError(404, "Analysis not found");
-    if (this.active.has(id)) throw new HttpError(409, "Analysis is already running");
-    if (job.status === "completed") throw new HttpError(409, "Analysis already completed");
+    if (this.active.has(id))
+      throw new HttpError(409, "Analysis is already running");
+    if (job.status === "completed")
+      throw new HttpError(409, "Analysis already completed");
     this.assertCapacity();
-    const running = await this.deps.store.update(id, { status: "running", error: undefined });
+    const running = await this.deps.store.update(id, {
+      status: "running",
+      error: undefined,
+    });
     this.launch(running, true);
     return running;
   }
@@ -75,7 +86,9 @@ export class AnalysisService {
       } catch (err) {
         const error = err instanceof Error ? err.message : String(err);
         console.error(`[analysis ${job.id}]`, error);
-        await store.update(job.id, { status: "failed", error }).catch(() => undefined);
+        await store
+          .update(job.id, { status: "failed", error })
+          .catch(() => undefined);
         hub.publish(job.id, { type: "failed", error });
       } finally {
         this.active.delete(job.id);

@@ -28,6 +28,15 @@ cd ../backend
 npm run dev                  # http://localhost:3000
 ```
 
+## Evaluation dashboard
+
+Open [Evals](http://localhost:3001/evals) to see the latest sample or live run.
+Expand **View report** for each successful case. If no report exists, run
+`npm run eval` from the repository root and refresh the page.
+
+The page fetches `GET /api/evals/latest` directly from the backend on the Next.js server
+using the configured backend URL and API key. Only the backend needs access to the saved file.
+
 ## How the proxy works
 
 Browser requests go to Next.js route handlers under `app/api/*`, which forward to the backend and

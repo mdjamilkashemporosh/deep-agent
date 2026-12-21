@@ -42,7 +42,8 @@ async function main() {
       threadId,
       checkpointer,
       resume,
-      onEvent: (e) => e.type === "agent_started" && console.log(`> ${e.agent} working...`),
+      onEvent: (e) =>
+        e.type === "agent_started" && console.log(`> ${e.agent} working...`),
     });
 
     await mkdir("reports", { recursive: true });
