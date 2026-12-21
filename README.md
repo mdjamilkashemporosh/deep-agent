@@ -12,6 +12,7 @@ returned for comparison. Includes a resumable Express + SSE API, a CLI, and a Ne
 ## Contents
 
 - [Why DeepAgent](#why-deepagent)
+- [Demo](#demo)
 - [Features](#features)
 - [Architecture](#architecture)
 - [Tech stack](#tech-stack)
