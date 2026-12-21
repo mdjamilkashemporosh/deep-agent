@@ -1,0 +1,40 @@
+{
+  "name": "competitor-analysis-agent",
+  "version": "1.0.0",
+  "description": "Deep agent that fans out one isolated sub-agent per competitor and compares their summaries",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "tsx src/server.ts",
+    "dev": "tsx watch src/server.ts",
+    "cli": "tsx src/cli.ts",
+    "typecheck": "tsc --noEmit",
+    "redis:up": "docker compose up -d redis"
+  },
+  "dependencies": {
+    "@langchain/core": "^1.5.6",
+    "@langchain/deepseek": "^1.1.31",
+    "@langchain/langgraph": "^1.8.1",
+    "@langchain/langgraph-checkpoint-redis": "^1.1.2",
+    "@langchain/tavily": "^1.2.2",
+    "cors": "^2.8.6",
+    "deepagents": "^1.17.3",
+    "dotenv": "^17.2.3",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "helmet": "^9.0.0",
+    "langchain": "^1.6.13",
+    "redis": "^4.7.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/node": "^22.10.0",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3"
+  }
+}

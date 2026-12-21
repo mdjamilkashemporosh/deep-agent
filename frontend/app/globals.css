@@ -1,0 +1,189 @@
+@import "tailwindcss";
+
+:root {
+    color-scheme: dark;
+    --background: #05070d;
+    --foreground: #e8eefb;
+    --muted: #8a97ad;
+    --faint: #5f6b80;
+    --surface: #0c1220;
+    --surface-strong: #111a2e;
+    --line: rgba(148, 163, 184, 0.14);
+    --line-strong: rgba(148, 163, 184, 0.26);
+    --accent: #facc15;
+    --accent-cyan: #fde047;
+}
+
+@theme inline {
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --color-muted: var(--muted);
+    --color-faint: var(--faint);
+    --color-surface: var(--surface);
+    --color-surface-strong: var(--surface-strong);
+    --color-line: var(--line);
+    --color-line-strong: var(--line-strong);
+    --color-accent: var(--accent);
+    --color-accent-cyan: var(--accent-cyan);
+    --font-sans: var(--font-geist-sans);
+    --font-mono: var(--font-geist-mono);
+}
+
+html {
+    background-color: var(--background);
+    font-size: 16px;
+}
+
+@media (min-width: 1280px) {
+    html {
+        font-size: 17px;
+    }
+}
+
+@media (min-width: 1536px) {
+    html {
+        font-size: 18px;
+    }
+}
+
+body {
+    background-color: var(--background);
+    background-image:
+        radial-gradient(
+            1100px 700px at 85% -10%,
+            rgba(250, 204, 21, 0.15),
+            transparent 60%
+        ),
+        radial-gradient(
+            900px 600px at 0% 0%,
+            rgba(253, 224, 71, 0.07),
+            transparent 55%
+        ),
+        linear-gradient(180deg, #05070d 0%, #060912 100%);
+    background-attachment: fixed;
+    color: var(--foreground);
+    font-weight: 500;
+    font-family:
+        var(--font-geist-sans),
+        ui-sans-serif,
+        system-ui,
+        -apple-system,
+        sans-serif;
+}
+
+::selection {
+    background: rgba(250, 204, 21, 0.3);
+    color: #ffffff;
+}
+
+* {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(148, 163, 184, 0.25) transparent;
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, 0.22);
+    border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(148, 163, 184, 0.35);
+}
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill {
+    -webkit-text-fill-color: var(--foreground);
+    -webkit-box-shadow: 0 0 0 1000px #070b14 inset;
+    transition: background-color 9999s ease-in-out 0s;
+}
+
+/* Subtle grid behind the header / empty state. */
+.bg-grid {
+    background-image:
+        linear-gradient(
+            to right,
+            rgba(148, 163, 184, 0.055) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            to bottom,
+            rgba(148, 163, 184, 0.055) 1px,
+            transparent 1px
+        );
+    background-size: 44px 44px;
+    -webkit-mask-image: radial-gradient(
+        ellipse 85% 65% at 50% 0%,
+        black 30%,
+        transparent 100%
+    );
+    mask-image: radial-gradient(
+        ellipse 85% 65% at 50% 0%,
+        black 30%,
+        transparent 100%
+    );
+}
+
+@keyframes fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-fade-up {
+    animation: fade-up 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes indeterminate {
+    0% {
+        transform: translateX(-120%);
+    }
+    100% {
+        transform: translateX(380%);
+    }
+}
+
+.indeterminate-bar {
+    animation: indeterminate 1.7s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes node-glow {
+    0%,
+    100% {
+        box-shadow:
+            0 0 0 1px rgba(250, 204, 21, 0.35),
+            0 0 24px -6px rgba(250, 204, 21, 0.45);
+    }
+    50% {
+        box-shadow:
+            0 0 0 1px rgba(253, 224, 71, 0.5),
+            0 0 30px -4px rgba(253, 224, 71, 0.38);
+    }
+}
+
+.node-active {
+    animation: node-glow 2.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .animate-fade-up,
+    .indeterminate-bar,
+    .node-active {
+        animation: none;
+    }
+}
