@@ -41,6 +41,12 @@ noise, and conflicting sources. DeepAgent isolates each competitor in its own re
 This keeps contexts small, lets researchers work in parallel, and limits the blast radius of untrusted
 web content.
 
+## Demo
+
+<img width="2056" height="870" alt="image" src="https://github.com/user-attachments/assets/8aeda05c-e0db-4258-a8f1-e2f2e86036e1" />
+<img width="2056" height="870" alt="image" src="https://github.com/user-attachments/assets/de553d18-b682-46f4-9155-1216b555a4c4" />
+
+
 ## Features
 
 **Agent and API**
