@@ -1,4 +1,3 @@
-import { mkdir, writeFile } from "node:fs/promises";
 import { parseArgs } from "node:util";
 import { createRedisCheckpointer } from "./infra/checkpointer.js";
 import { runAnalysis } from "./services/analysis-runner.js";
@@ -46,10 +45,7 @@ async function main() {
         e.type === "agent_started" && console.log(`> ${e.agent} working...`),
     });
 
-    await mkdir("reports", { recursive: true });
-    const file = `reports/${threadId}.md`;
-    await writeFile(file, report);
-    console.log(`\n${report}\n\nSaved to ${file}`);
+    console.log(`\n${report}`);
   } finally {
     await checkpointer.end();
   }

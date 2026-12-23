@@ -47,7 +47,6 @@ web content.
 <img width="2056" height="870" alt="image" src="https://github.com/user-attachments/assets/8aeda05c-e0db-4258-a8f1-e2f2e86036e1" />
 <img width="2056" height="870" alt="image" src="https://github.com/user-attachments/assets/de553d18-b682-46f4-9155-1216b555a4c4" />
 
-
 ## Features
 
 **Agent and API**
@@ -63,7 +62,7 @@ web content.
 - **Live progress** — Server-Sent Events stream agent start events and the final report.
 - **Production-minded HTTP layer** — API-key auth (timing-safe), Helmet, CORS allowlist, Zod validation,
   request size limits, per-IP rate limiting, concurrency cap, and graceful shutdown.
-- **CLI** — shares the exact same run pipeline as the API and saves reports to `reports/<thread>.md`.
+- **CLI** — shares the exact same run pipeline as the API and prints the report to the terminal.
 
 **Console UI**
 
@@ -327,15 +326,15 @@ npm run cli -- --company "Acme" --competitors "Notion, Coda, Slite" --focus "pri
 npm run cli -- --competitors "Notion, Coda, Slite" --thread competitors-123 --resume
 ```
 
-The report is printed and saved to `reports/<thread>.md` (gitignored).
+The report is printed to the terminal.
 
 ## Report evaluations
 
 Install backend dependencies, then run either command from the repository root or `backend/`.
 
-| Command | What it evaluates |
-| --- | --- |
-| `npm run eval` | Six fixed sample reports. Runs offline and tests the scoring workflow. |
+| Command                  | What it evaluates                                                                                                            |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------- |
+| `npm run eval`           | Six fixed sample reports. Runs offline and tests the scoring workflow.                                                       |
 | `npm run eval -- --live` | Six fresh agent reports, generated sequentially. Requires Redis and backend credentials and incurs model and search charges. |
 
 The [suite](backend/src/evals/suite.ts) gives equal weight to 48 checks across six cases.
